@@ -62,7 +62,7 @@ vim.api.nvim_create_autocmd("User", {
   pattern = "VeryLazy",
   callback = function()
     -- just to keep treesitter lazy-loaded
-    o.foldexpr = "v:lua.willothy.ui.foldexpr()"
+    o.foldexpr = "v:lua.require'willothy.ui.foldexpr'()"
   end,
 })
 
