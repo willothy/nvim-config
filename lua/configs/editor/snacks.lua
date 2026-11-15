@@ -67,7 +67,8 @@ Snacks.setup({
   image = {},
   profiler = {},
   dashboard = {
-    enabled = true,
+    -- willothy.ui.intro is the start screen
+    enabled = false,
 
     sections = {
       {
