@@ -168,7 +168,7 @@ require("lazy").setup({
   },
   rocks = {
     enabled = true,
-    hererocks = true,
+    hererocks = false,
   },
   performance = {
     cache = {
