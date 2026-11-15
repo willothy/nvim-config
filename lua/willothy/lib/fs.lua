@@ -72,7 +72,7 @@ function M.hijack_dir_buf(buf)
   end
 
   local bufnr = buf
-  local uv = vim.uv or vim.loop
+  local uv = vim.uv
   local bufname = vim.api.nvim_buf_get_name(bufnr)
   if bufname == "" then
     return

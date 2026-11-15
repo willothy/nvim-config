@@ -90,7 +90,7 @@ function ScrollBarManager.setup(opts)
   -- update so the thumb settles at the final position after a burst of
   -- cursor/scroll events (rather than running a full update per event).
   local interval = 16
-  local timer = assert((vim.uv or vim.loop).new_timer())
+  local timer = assert(vim.uv.new_timer())
   local scheduled = false
   local function request_update()
     if scheduled then

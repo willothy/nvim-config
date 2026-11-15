@@ -387,7 +387,7 @@ elseif argc == 0 and is_empty() then
   require("willothy.ui.intro").show()
 end
 
-local uv = vim.uv or vim.loop
+local uv = vim.uv
 
 -- autosave once per minute
 local SAVE_INTERVAL = 60000

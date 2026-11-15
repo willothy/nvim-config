@@ -252,7 +252,7 @@ local function update()
   clear(buf)
 end
 
-local timer = assert((vim.uv or vim.loop).new_timer())
+local timer = assert(vim.uv.new_timer())
 local function schedule()
   timer:stop()
   timer:start(DELAY, 0, vim.schedule_wrap(update))
