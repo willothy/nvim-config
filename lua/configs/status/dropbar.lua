@@ -81,6 +81,9 @@ local function terminal_info(buf)
     name = configs.eval(configs.opts.sources.terminal.name, buf),
     icon_hl = "DropBarIconKindTerminal",
     name_hl = "DropBarKindTerminal",
+    -- menu entries are merged copies of these symbols and keep this field,
+    -- so a status change can find and update them in place
+    term_buf = buf,
   }
   local record = ts.get(buf)
   if record then
@@ -128,6 +131,71 @@ function terminal_source.get_symbols(buf)
 
   return { bar.dropbar_symbol_t:new(current) }
 end
+
+-- On a status change, update that terminal's symbols in place, in its bars
+-- and in any open menu. Updating the bar instead would delete its symbols,
+-- which closes their menus.
+vim.api.nvim_create_autocmd("User", {
+  group = vim.api.nvim_create_augroup("willothy.dropbar.term_status", {
+    clear = true,
+  }),
+  pattern = "TermStatusChanged",
+  callback = function(ev)
+    local buf = ev.data.buf
+    if not vim.api.nvim_buf_is_valid(buf) then
+      return
+    end
+    local info = terminal_info(buf)
+    local function refresh(sym)
+      if sym.term_buf ~= buf or sym.icon_hl == "dropbarIconUIIndicator" then
+        return false
+      end
+      sym.icon = info.icon
+      sym.icon_hl = info.icon_hl
+      sym.name = info.name
+      return true
+    end
+
+    for _, bars in pairs(_G.dropbar and _G.dropbar.bars or {}) do
+      for _, b in pairs(bars) do
+        local hit = false
+        for _, sym in ipairs(b.components or {}) do
+          hit = refresh(sym) or hit
+          -- the list a menu opened from this symbol will show
+          for _, sibling in ipairs(sym.siblings or {}) do
+            refresh(sibling)
+          end
+        end
+        if hit then
+          b:redraw()
+        end
+      end
+    end
+
+    for _, menu in pairs(_G.dropbar and _G.dropbar.menus or {}) do
+      -- fuzzy finding swaps the entries out; leave those menus alone
+      if not menu.fzf_state then
+        local hit = false
+        for _, entry in ipairs(menu.entries or {}) do
+          for _, sym in ipairs(entry.components or {}) do
+            hit = refresh(sym) or hit
+          end
+        end
+        if hit and menu.buf and vim.api.nvim_buf_is_valid(menu.buf) then
+          -- as dropbar's make_buf does: fill while writable, then lock
+          vim.bo[menu.buf].modifiable = true
+          menu:fill_buf()
+          vim.bo[menu.buf].modifiable = false
+          if menu.win and vim.api.nvim_win_is_valid(menu.win) then
+            menu:update_current_context_hl(
+              vim.api.nvim_win_get_cursor(menu.win)[1]
+            )
+          end
+        end
+      end
+    end
+  end,
+})
 
 -- dropbar's default sources, with terminal_source for terminals
 local function bar_sources(buf, _)

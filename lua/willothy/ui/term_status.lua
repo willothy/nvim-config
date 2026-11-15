@@ -158,9 +158,6 @@ local function changed(buf)
     pattern = "TermStatusChanged",
     data = { buf = buf },
   })
-  if package.loaded.dropbar then
-    pcall(require("dropbar.utils").bar.exec, "update", { buf = buf })
-  end
   vim.cmd.redrawstatus({ bang = true })
 end
 
