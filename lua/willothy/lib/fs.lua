@@ -1,70 +1,5 @@
 local M = {}
 
----@param target string
-local function open_oil(target)
-  -- TODO: maybe upstream this into Oil? I think it would be nice to have.
-  require("oil").open(target)
-
-  -- if
-  --   vim.bo.filetype == "oil"
-  --   and require("plenary.path"):new(target):absolute()
-  --     == require("oil").get_current_dir():gsub("/$", "")
-  -- then
-  --   return
-  -- end
-  -- vim.cmd.vsplit()
-  -- require("oil").open(target)
-  -- local win = vim.api.nvim_get_current_win()
-  -- local buf = vim.api.nvim_get_current_buf()
-  --
-  -- local winhl = vim.api.nvim_get_option_value("winhighlight", {
-  --   win = win,
-  -- })
-  -- winhl = winhl:gsub("NormalNC:%w+,?", "")
-  -- if winhl == "" then
-  --   winhl = "NormalNC:Normal"
-  -- else
-  --   winhl = winhl .. ",NormalNC:Normal"
-  -- end
-  -- vim.api.nvim_set_option_value("winhighlight", winhl, {
-  --   win = win,
-  -- })
-  --
-  -- vim.api.nvim_create_autocmd("BufLeave", {
-  --   buffer = buf,
-  --   callback = function()
-  --     if
-  --       vim.api.nvim_win_is_valid(win)
-  --       -- only close the window if the buffer has changed
-  --       -- basically we treat this autocmd as "BufWinLeave" but for
-  --       -- all windows containing oil buffers, not just the last one.
-  --       and vim.api.nvim_win_get_buf(win) ~= buf
-  --     then
-  --       vim.api.nvim_win_close(win, true)
-  --     else
-  --       -- delete the buffer immediately if its no longer displayed
-  --       -- fixes icons not showing with edgy.nvim
-  --       vim.schedule(function()
-  --         if
-  --           vim.api.nvim_buf_is_valid(buf)
-  --           and #vim.fn.getbufinfo(buf)[1].windows == 0
-  --         then
-  --           vim.api.nvim_buf_delete(buf, {})
-  --           if
-  --             vim.api.nvim_win_is_valid(win)
-  --             and not require("oil.util").is_oil_bufnr(
-  --               vim.api.nvim_win_get_buf(win)
-  --             )
-  --           then
-  --             vim.api.nvim_win_close(win, true)
-  --           end
-  --         end
-  --       end)
-  --     end
-  --   end,
-  -- })
-end
-
 ---@param buf integer
 function M.hijack_dir_buf(buf)
   if vim.bo[buf].buftype ~= "" then
@@ -141,7 +76,7 @@ function M.browse(target)
   elseif type(target) == "table" then
     target = table.concat(target, "/")
   end
-  open_oil(target)
+  require("oil").open(target)
 end
 
 ---@param path string
