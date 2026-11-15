@@ -4,7 +4,9 @@ lint.linters_by_ft = {
   -- lua = { "selene" },
   -- proto = { "protolint" },
   markdown = { "markdownlint" },
-  zsh = { "shellcheck" },
+  sh = { "shellcheck" },
+  bash = { "shellcheck" },
+  fish = { "fish" },
   json = { "jsonlint" },
 }
 
