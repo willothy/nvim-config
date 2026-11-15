@@ -80,28 +80,6 @@ local neogit = View.new({
 })
 
 local opts = {
-  -- right = {
-  --   terminal:extend({
-  --     open = function()
-  --       willothy.terminal.vertical:open()
-  --     end,
-  --     filter = function(buf, win)
-  --       if not terminal.filter(buf, win) then
-  --         return false
-  --       end
-  --       local term = require("toggleterm.terminal").find(function(term)
-  --         return term.bufnr == buf
-  --       end)
-  --       return (vim.bo[buf].buftype == "terminal" and term == nil)
-  --         or (term ~= nil and term.direction == "vertical")
-  --     end,
-  --     size = {
-  --       width = get_rhs_width,
-  --     },
-  --   }),
-  -- },
-  -- left = {
-  -- },
   bottom = {
     {
       ft = "terminal",
