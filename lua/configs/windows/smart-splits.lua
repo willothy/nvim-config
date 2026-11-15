@@ -1,19 +1,18 @@
 local smart_splits = require("smart-splits")
 
 smart_splits.setup({
-  at_edge = "stop",
-  resize_mode = {
-    hooks = {
-      on_leave = function(...)
-        ---@diagnostic disable-next-line: redundant-parameter
-        require("bufresize").register(...)
-      end,
-    },
+  move = {
+    at_edge = "stop",
+    same_row = false,
+    float = "previous",
   },
-  ignore_events = {
-    "WinResized",
-    "BufWinEnter",
-    "BufEnter",
-    "WinEnter",
+  resize = {
+    amount = 3,
+    ignored_events = {
+      "WinResized",
+      "BufWinEnter",
+      "BufEnter",
+      "WinEnter",
+    },
   },
 })
