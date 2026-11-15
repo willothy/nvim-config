@@ -187,9 +187,7 @@ return {
   },
   -- STATUS --
   {
-    -- "willothy/nvim-cokeline",
-    "plax-00/nvim-cokeline",
-    -- branch = "pick-close-multiple",
+    "willothy/nvim-cokeline",
     config = function()
       require("configs.status.cokeline")
     end,
