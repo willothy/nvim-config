@@ -1,6 +1,5 @@
 require("neogit").setup({
   kind = "auto",
-  disable_builtin_notifications = true,
   integrations = {
     diffview = true,
   },
