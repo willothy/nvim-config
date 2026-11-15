@@ -65,35 +65,78 @@ local close = function()
   menu:close()
 end
 
--- Program Status Protocol state of the terminal (willothy.ui.term_status),
--- shown before the terminal's name
-local term_status = {
-  get_symbols = function(buf)
-    local ts = require("willothy.ui.term_status")
-    local record = ts.get(buf)
-    if not record then
-      return {}
-    end
-    local display = ts.display[record.state]
-    return {
-      require("dropbar.bar").dropbar_symbol_t:new({
-        icon = display.icon .. " ",
-        icon_hl = display.hl,
-        name = ts.label(buf, record),
-        name_hl = display.hl,
-      }),
-    }
-  end,
-}
+-- dropbar's terminal source, with each terminal's program status
+-- (willothy.ui.term_status) as its icon, in the state's color, and after its
+-- name. The menu lists every terminal through the same buf_info, so all of
+-- them show their status there too.
+local terminal_source = {}
 
--- dropbar's default sources, plus term_status for terminals
+---@param buf integer
+---@return dropbar_symbol_opts_t
+local function terminal_info(buf)
+  local configs = require("dropbar.configs")
+  local ts = require("willothy.ui.term_status")
+  local info = {
+    icon = configs.eval(configs.opts.sources.terminal.icon, buf),
+    name = configs.eval(configs.opts.sources.terminal.name, buf),
+    icon_hl = "DropBarIconKindTerminal",
+    name_hl = "DropBarKindTerminal",
+  }
+  local record = ts.get(buf)
+  if record then
+    local display = ts.display[record.state]
+    local label = ts.label(buf, record)
+    info.icon = display.icon .. " "
+    info.icon_hl = display.hl
+    if label ~= "" then
+      info.name = info.name .. " · " .. label
+    end
+  end
+  return info
+end
+
+---@param buf integer
+---@return dropbar_symbol_t[]
+function terminal_source.get_symbols(buf)
+  local bar = require("dropbar.bar")
+  local configs = require("dropbar.configs")
+  buf = vim._resolve_bufnr(buf)
+  if not vim.api.nvim_buf_is_valid(buf) then
+    return {}
+  end
+
+  local current = terminal_info(buf)
+  current.siblings = vim
+    .iter(vim.api.nvim_list_bufs())
+    :filter(function(b)
+      return vim.bo[b].buftype == "terminal"
+    end)
+    :enumerate()
+    :map(function(i, b)
+      local is_current = b == buf
+      local entry = is_current and current or terminal_info(b)
+      entry.jump = function()
+        vim.api.nvim_win_set_buf(current.bar.win, b)
+      end
+      entry.sibling_idx = i
+      if is_current and not configs.opts.sources.terminal.show_current then
+        return
+      end
+      return bar.dropbar_symbol_t:new(entry)
+    end)
+    :totable()
+
+  return { bar.dropbar_symbol_t:new(current) }
+end
+
+-- dropbar's default sources, with terminal_source for terminals
 local function bar_sources(buf, _)
   local sources = require("dropbar.sources")
   if vim.bo[buf].ft == "markdown" then
     return { sources.path, sources.markdown }
   end
   if vim.bo[buf].buftype == "terminal" then
-    return { term_status, sources.terminal }
+    return { terminal_source }
   end
   return {
     sources.path,
