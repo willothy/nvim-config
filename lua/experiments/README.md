@@ -17,5 +17,5 @@ To try one out, `require("experiments.<name>")` manually.
 | `async` | Coroutine async/await helpers | — |
 | `command` | OO `Command` builder | `willothy.lib.fn.create_command` |
 | `http` | HTTP client helper | — |
-| `llm` | LLM client helper | `avante` |
+| `llm` | LLM client helper | — |
 | `import-graph` | Module import-graph visualizer | — |
