@@ -65,15 +65,35 @@ return {
       },
     },
     opts = {
+      -- comment with the language under the cursor, so injected code (a lua
+      -- block in markdown, sql in a string) gets its own comment style
       pre_hook = function(ctx)
-        -- if ctx.range.srow == ctx.range.erow then
-        --   -- line
-        -- else
-        --   -- range
-        -- end
-
-        return require("ts-comments.comments").get(vim.bo.ft)
-          or vim.bo.commentstring
+        local ft = vim.bo.filetype
+        local row = ctx.range.srow - 1
+        local line = vim.api.nvim_buf_get_lines(0, row, row + 1, false)[1]
+        local col =
+          math.max(ctx.range.scol, ((line or ""):find("%S") or 1) - 1)
+        local ok, parser = pcall(vim.treesitter.get_parser, 0)
+        if ok and parser then
+          parser:parse({ row, row + 1 })
+          local range = { row, col, row, col }
+          local depth = 0
+          local function visit(tree, level)
+            if not tree:contains(range) then
+              return
+            end
+            -- the `comment` parser is injected into comments themselves
+            if level > depth and tree:lang() ~= "comment" then
+              local fts = vim.treesitter.language.get_filetypes(tree:lang())
+              ft, depth = fts[1] or tree:lang(), level
+            end
+            for _, child in pairs(tree:children()) do
+              visit(child, level + 1)
+            end
+          end
+          visit(parser, 1)
+        end
+        return require("ts-comments.comments").get(ft) or vim.bo.commentstring
       end,
       toggler = { -- Normal Mode
         line = "gcc",
