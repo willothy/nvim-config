@@ -57,42 +57,6 @@ local enable = function(buf, win, _)
     }))
 end
 
--- local enable = function(buf, win)
---   -- if
---   --   require("cokeline.sidebar").get_win("left") == win
---   --   or require("cokeline.sidebar").get_win("right") == win
---   -- then
---   --   return false
---   -- end
---   -- if vim.wo[win].diff then
---   --   return false
---   -- end
---   local filetype = vim.bo[buf].filetype
---   local disabled = {
---     ["oil"] = true,
---     ["trouble"] = true,
---     ["qf"] = true,
---     ["noice"] = true,
---     ["dapui_scopes"] = true,
---     ["dapui_breakpoints"] = true,
---     ["dapui_stacks"] = true,
---     ["dapui_watches"] = true,
---     ["dapui_console"] = true,
---     ["dap-repl"] = true,
---     ["neocomposer-menu"] = true,
---   }
---   if disabled[filetype] then
---     return false
---   end
---   if vim.api.nvim_win_get_config(win).zindex ~= nil then
---     return vim.bo[buf].buftype == "terminal"
---       and vim.bo[buf].filetype == "terminal"
---   end
---   return vim.bo[buf].buflisted == true
---     and vim.bo[buf].buftype == ""
---     and vim.api.nvim_buf_get_name(buf) ~= ""
--- end
-
 local close = function()
   local menu = require("dropbar.utils").menu.get_current()
   if not menu then
