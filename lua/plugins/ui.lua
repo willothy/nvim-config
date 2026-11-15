@@ -165,6 +165,7 @@ return {
     config = function()
       require("configs.windows.bufresize")
     end,
+    event = "VeryLazy",
   },
   {
     "stevearc/stickybuf.nvim",
