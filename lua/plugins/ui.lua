@@ -251,14 +251,15 @@ return {
   },
   -- COLORS --
   {
-    "willothy/nvim-colorizer.lua",
-    -- dir = "~/projects/lua/nvim-colorizer.lua/",
+    "catgoose/nvim-colorizer.lua",
     config = function()
       require("colorizer").setup({
-        user_default_options = {
-          mode = "inline",
-          names = false,
-          virtualtext = "■ ",
+        options = {
+          parsers = { names = { enable = false } },
+          display = {
+            mode = "virtualtext",
+            virtualtext = { char = "■", position = "before" },
+          },
         },
       })
     end,
