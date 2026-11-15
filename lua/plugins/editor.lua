@@ -50,11 +50,6 @@ return {
     end,
     cmd = "Diagram",
   },
-  -- COMMANDS --
-  {
-    "smjonas/live-command.nvim",
-    config = true,
-  },
   -- EDITING --
   {
     "numToStr/Comment.nvim",
