@@ -18,6 +18,7 @@ wk.add({
   -- snacks gh: <leader>g)
   { "<leader>s", group = "search/replace" },
   { "<leader>g", group = "git" },
+  { "<leader>d", group = "debug" },
   -- per-filetype run/build/test live under <localleader> (see willothy.actions
   -- and after/ftplugin/*); the group label and panel toggle are global
   { "<localleader>", group = "actions" },
