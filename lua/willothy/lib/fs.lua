@@ -1,77 +1,69 @@
 local M = {}
 
----@type table<string, fun(target: string?)>
-M.browsers = {
-  mini = function(target)
-    require("mini.files").open(target)
-  end,
-  oil = function(target)
-    -- TODO: maybe upstream this into Oil? I think it would be nice to have.
-    require("oil").open(target)
+---@param target string
+local function open_oil(target)
+  -- TODO: maybe upstream this into Oil? I think it would be nice to have.
+  require("oil").open(target)
 
-    -- if
-    --   vim.bo.filetype == "oil"
-    --   and require("plenary.path"):new(target):absolute()
-    --     == require("oil").get_current_dir():gsub("/$", "")
-    -- then
-    --   return
-    -- end
-    -- vim.cmd.vsplit()
-    -- require("oil").open(target)
-    -- local win = vim.api.nvim_get_current_win()
-    -- local buf = vim.api.nvim_get_current_buf()
-    --
-    -- local winhl = vim.api.nvim_get_option_value("winhighlight", {
-    --   win = win,
-    -- })
-    -- winhl = winhl:gsub("NormalNC:%w+,?", "")
-    -- if winhl == "" then
-    --   winhl = "NormalNC:Normal"
-    -- else
-    --   winhl = winhl .. ",NormalNC:Normal"
-    -- end
-    -- vim.api.nvim_set_option_value("winhighlight", winhl, {
-    --   win = win,
-    -- })
-    --
-    -- vim.api.nvim_create_autocmd("BufLeave", {
-    --   buffer = buf,
-    --   callback = function()
-    --     if
-    --       vim.api.nvim_win_is_valid(win)
-    --       -- only close the window if the buffer has changed
-    --       -- basically we treat this autocmd as "BufWinLeave" but for
-    --       -- all windows containing oil buffers, not just the last one.
-    --       and vim.api.nvim_win_get_buf(win) ~= buf
-    --     then
-    --       vim.api.nvim_win_close(win, true)
-    --     else
-    --       -- delete the buffer immediately if its no longer displayed
-    --       -- fixes icons not showing with edgy.nvim
-    --       vim.schedule(function()
-    --         if
-    --           vim.api.nvim_buf_is_valid(buf)
-    --           and #vim.fn.getbufinfo(buf)[1].windows == 0
-    --         then
-    --           vim.api.nvim_buf_delete(buf, {})
-    --           if
-    --             vim.api.nvim_win_is_valid(win)
-    --             and not require("oil.util").is_oil_bufnr(
-    --               vim.api.nvim_win_get_buf(win)
-    --             )
-    --           then
-    --             vim.api.nvim_win_close(win, true)
-    --           end
-    --         end
-    --       end)
-    --     end
-    --   end,
-    -- })
-  end,
-}
-
----@type fun(target: string?)
-M.browser = M.browsers.oil
+  -- if
+  --   vim.bo.filetype == "oil"
+  --   and require("plenary.path"):new(target):absolute()
+  --     == require("oil").get_current_dir():gsub("/$", "")
+  -- then
+  --   return
+  -- end
+  -- vim.cmd.vsplit()
+  -- require("oil").open(target)
+  -- local win = vim.api.nvim_get_current_win()
+  -- local buf = vim.api.nvim_get_current_buf()
+  --
+  -- local winhl = vim.api.nvim_get_option_value("winhighlight", {
+  --   win = win,
+  -- })
+  -- winhl = winhl:gsub("NormalNC:%w+,?", "")
+  -- if winhl == "" then
+  --   winhl = "NormalNC:Normal"
+  -- else
+  --   winhl = winhl .. ",NormalNC:Normal"
+  -- end
+  -- vim.api.nvim_set_option_value("winhighlight", winhl, {
+  --   win = win,
+  -- })
+  --
+  -- vim.api.nvim_create_autocmd("BufLeave", {
+  --   buffer = buf,
+  --   callback = function()
+  --     if
+  --       vim.api.nvim_win_is_valid(win)
+  --       -- only close the window if the buffer has changed
+  --       -- basically we treat this autocmd as "BufWinLeave" but for
+  --       -- all windows containing oil buffers, not just the last one.
+  --       and vim.api.nvim_win_get_buf(win) ~= buf
+  --     then
+  --       vim.api.nvim_win_close(win, true)
+  --     else
+  --       -- delete the buffer immediately if its no longer displayed
+  --       -- fixes icons not showing with edgy.nvim
+  --       vim.schedule(function()
+  --         if
+  --           vim.api.nvim_buf_is_valid(buf)
+  --           and #vim.fn.getbufinfo(buf)[1].windows == 0
+  --         then
+  --           vim.api.nvim_buf_delete(buf, {})
+  --           if
+  --             vim.api.nvim_win_is_valid(win)
+  --             and not require("oil.util").is_oil_bufnr(
+  --               vim.api.nvim_win_get_buf(win)
+  --             )
+  --           then
+  --             vim.api.nvim_win_close(win, true)
+  --           end
+  --         end
+  --       end)
+  --     end
+  --   end,
+  -- })
+end
 
 ---@param buf integer
 function M.hijack_dir_buf(buf)
@@ -140,26 +132,8 @@ function M.hijack_netrw()
   end
 end
 
-function M.set_browser()
-  local a = require("nio")
-  a.run(function()
-    local options = {}
-    for browser in pairs(M.browsers) do
-      table.insert(options, browser)
-    end
-    local item = a.ui.select(options, {
-      prompt = "Browsers",
-    })
-    if not item then
-      return
-    end
-    M.browser = M.browsers[item] or M.browser
-  end)
-end
-
 ---@param target? string | string[] | fun():string
----@param browser? string
-function M.browse(target, browser)
+function M.browse(target)
   if target == nil then
     target = vim.fn.getcwd()
   elseif type(target) == "function" then
@@ -167,13 +141,7 @@ function M.browse(target, browser)
   elseif type(target) == "table" then
     target = table.concat(target, "/")
   end
-  local browse
-  if browser then
-    browse = M.browsers[browser] or M.browser
-  else
-    browse = M.browser
-  end
-  browse(target)
+  open_oil(target)
 end
 
 ---@param path string

@@ -191,12 +191,6 @@ local commands = {
     nargs = "*",
     desc = "Open a scratch buffer",
   },
-  BrowserSwitch = {
-    function()
-      require("willothy.lib.fs").set_browser()
-    end,
-    desc = "Select a browser",
-  },
   Sync = {
     function()
       require("lazy").sync()
