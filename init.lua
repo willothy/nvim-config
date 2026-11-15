@@ -75,6 +75,7 @@ require("lazy").setup({
         "mode",
         "diagnostic_float",
         "cursorword",
+        "term_status",
       }) do
         local ok, err = pcall(function()
           require("willothy.ui." .. mod).setup()
