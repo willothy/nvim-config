@@ -155,6 +155,11 @@ return {
     end,
     event = "DiagnosticChanged",
   },
+  {
+    "windwp/nvim-ts-autotag",
+    opts = {},
+    event = { "BufReadPre", "BufNewFile" },
+  },
   -- COMPLETION --
   {
     "Saghen/blink.cmp",
@@ -169,7 +174,6 @@ return {
 
       -- "rafamadriz/friendly-snippets",
       "Saecki/crates.nvim",
-      "windwp/nvim-ts-autotag",
     },
     version = "*",
     event = { "InsertEnter", "CmdlineEnter" },
