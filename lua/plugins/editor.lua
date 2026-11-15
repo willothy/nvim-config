@@ -360,6 +360,11 @@ return {
   },
   {
     "abecodes/tabout.nvim",
+    -- blink.cmp's <S-Tab> mapping calls tabout itself (willothy.completion)
+    opts = {
+      tabkey = "",
+      backwards_tabkey = "",
+    },
   },
   -- GIT --
   {

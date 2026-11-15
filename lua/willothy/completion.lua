@@ -330,11 +330,3 @@ require("blink.cmp").setup({
     enabled = false,
   },
 })
-
---- ---@diagnostic disable-next-line: missing-fields
---- require("tabout").setup({
----   tabkey = "",
----   backwards_tabkey = "",
----   -- completion = true,
----   -- act_as_shift_tab = true,
---- })
