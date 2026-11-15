@@ -447,14 +447,6 @@ wk.add({
         vim.lsp.buf.references()
       end,
       desc = "references",
-      {
-        "gr",
-        function()
-          vim.lsp.buf.references()
-        end,
-        proxy = "<leader>cr",
-        desc = "goto references",
-      },
     },
     {
       "<leader>cd",
