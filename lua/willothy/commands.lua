@@ -89,12 +89,21 @@ local commands = {
   },
   Reload = {
     function(args)
-      local util = require("willothy.debug")
-      if args and args["args"] ~= "" then
-        util.reload(args["args"])
-      else
-        util.reload(util.current_mod())
+      local mod = args.args
+      if mod == "" then
+        local path = vim.api.nvim_buf_get_name(0):match("/lua/(.+)%.lua$")
+        mod = path and path:gsub("/init$", ""):gsub("/", ".")
       end
+      if not mod then
+        vim.notify("Not a lua module", vim.log.levels.WARN)
+        return
+      end
+      for name in pairs(package.loaded) do
+        if name == mod or vim.startswith(name, mod .. ".") then
+          package.loaded[name] = nil
+        end
+      end
+      require(mod)
     end,
     nargs = "?",
     desc = "Reload the current module",
