@@ -92,7 +92,7 @@ function M.hijack_dir_buf(buf)
 
   if bufnr then
     -- ensure no buffers remain with the directory name
-    require("bufdelete").bufdelete(bufnr)
+    require("snacks").bufdelete.delete(bufnr)
   end
 
   vim.schedule(function()

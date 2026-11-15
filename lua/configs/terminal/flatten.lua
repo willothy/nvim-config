@@ -99,7 +99,7 @@ require("flatten").setup({
             if vim.api.nvim_buf_get_changedtick(bufnr) == version then
               return
             end
-            require("bufdelete").bufdelete(bufnr, true)
+            require("snacks").bufdelete.delete({ buf = bufnr, force = true })
           end),
         })
       end

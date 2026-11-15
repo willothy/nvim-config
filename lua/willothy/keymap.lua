@@ -84,7 +84,7 @@ wk.add({
     {
       "<leader>bQ",
       function()
-        require("bufdelete").bufdelete(vim.v.count)
+        require("snacks").bufdelete.delete(vim.v.count)
       end,
       desc = "delete",
     },
