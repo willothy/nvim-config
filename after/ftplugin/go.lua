@@ -8,7 +8,6 @@ bo.expandtab = true
 bo.smartindent = false
 
 wo.wrap = false
-vim.bo.syntax = "go"
 
 require("willothy.actions").setup({
   run = "go run .",
