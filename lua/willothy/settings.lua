@@ -104,28 +104,21 @@ opt.fillchars = {
 
 vim.o.clipboard = "unnamedplus"
 
-local jit = require("jit")
-
-if jit.os == "Linux" then
-  vim.g.clipboard = "osc52"
+-- Locally, nvim picks wl-copy or pbcopy itself. Over ssh, copy with OSC 52
+-- but paste from the unnamed register: an OSC 52 paste waits on a terminal
+-- round-trip (yanky reads the clipboard at startup), and not every terminal
+-- answers. yanky recognises this provider by its name.
+if vim.env.SSH_TTY then
+  local osc52 = require("vim.ui.clipboard.osc52")
+  local function paste()
+    return {
+      vim.fn.split(vim.fn.getreg(""), "\n"),
+      vim.fn.getregtype(""),
+    }
+  end
+  vim.g.clipboard = {
+    name = "OSC 52",
+    copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
+    paste = { ["+"] = paste, ["*"] = paste },
+  }
 end
-
--- if jit.os == "Linux" then
---   vim.g.clipboard = "wl-copy"
--- end
--- vim.o.clipboard = "unnamedplus"
--- vim.g.clipboard = "wl-copy"
-
--- Wezterm doesn't support OSC 52 yet :(
---
--- vim.g.clipboard = {
---   name = "OSC 52",
---   copy = {
---     ["+"] = require("vim.ui.clipboard.osc52").copy("+"),
---     ["*"] = require("vim.ui.clipboard.osc52").copy("*"),
---   },
---   paste = {
---     ["+"] = require("vim.ui.clipboard.osc52").paste("+"),
---     ["*"] = require("vim.ui.clipboard.osc52").paste("*"),
---   },
--- }
