@@ -204,7 +204,8 @@ Snacks.setup({
       },
     },
   },
-  words = {},
+  -- willothy.ui.cursorword does this
+  words = { enabled = false },
   indent = {
     enabled = true,
     indent = {
