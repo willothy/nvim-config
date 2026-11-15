@@ -156,7 +156,7 @@ resession.add_hook("post_load", function()
 
     local function do_bufread()
       vim.api.nvim_exec_autocmds("BufReadPost", {
-        buffer = vim.api.nvim_get_current_buf(),
+        buf = vim.api.nvim_get_current_buf(),
       })
     end
 

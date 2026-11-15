@@ -80,17 +80,17 @@ function M.setup(handlers, opts)
     if handler then
       vim.keymap.set("n", "<localleader>" .. verb.key, function()
         dispatch(handler, opts, verb.name)
-      end, { buffer = buf, desc = verb.desc })
+      end, { buf = buf, desc = verb.desc })
     end
   end
 
   if handlers.test then
     vim.keymap.set("n", "<localleader>t", function()
       require("neotest").run.run()
-    end, { buffer = buf, desc = "test nearest" })
+    end, { buf = buf, desc = "test nearest" })
     vim.keymap.set("n", "<localleader>T", function()
       require("neotest").run.run(vim.fn.expand("%:p"))
-    end, { buffer = buf, desc = "test file" })
+    end, { buf = buf, desc = "test file" })
   end
 end
 

@@ -40,7 +40,7 @@ M.float = Terminal:extend({
     local buf = term.bufnr
     vim.keymap.set("n", "q", function()
       term:close()
-    end, { buffer = buf })
+    end, { buf = buf })
   end,
 })
 

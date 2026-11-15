@@ -8,13 +8,13 @@ require("toggleterm").setup({
     vim.bo[term.bufnr].filetype = "terminal"
     local win
     vim.api.nvim_create_autocmd("BufEnter", {
-      buffer = term.bufnr,
+      buf = term.bufnr,
       callback = function()
         win = vim.api.nvim_get_current_win()
       end,
     })
     vim.api.nvim_create_autocmd("TermClose", {
-      buffer = term.bufnr,
+      buf = term.bufnr,
       once = true,
       callback = function()
         -- when leaving, open another terminal buffer in the same window

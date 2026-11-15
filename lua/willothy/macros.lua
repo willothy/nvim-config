@@ -251,7 +251,7 @@ function M.open_menu()
     on_buf = function(self)
       vim.api.nvim_create_autocmd("WinClosed", {
         once = true,
-        buffer = self.buf,
+        buf = self.buf,
         callback = vim.schedule_wrap(function()
           M.close_menu()
         end),

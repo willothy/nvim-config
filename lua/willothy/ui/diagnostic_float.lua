@@ -91,7 +91,7 @@ function M.show()
 
   vim.api.nvim_create_autocmd("WinClosed", {
     group = au,
-    buffer = buf,
+    buf = buf,
     once = true,
     callback = function()
       active_win = nil

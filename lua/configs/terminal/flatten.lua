@@ -94,7 +94,7 @@ require("flatten").setup({
         local version = vim.api.nvim_buf_get_changedtick(bufnr)
         -- vim.schedule(vim.cmd.startinsert)
         vim.api.nvim_create_autocmd("BufWritePost", {
-          buffer = bufnr,
+          buf = bufnr,
           callback = vim.schedule_wrap(function()
             if vim.api.nvim_buf_get_changedtick(bufnr) == version then
               return
