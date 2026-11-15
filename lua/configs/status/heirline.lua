@@ -430,6 +430,41 @@ local Overseer = {
   },
 }
 
+-- How many terminals are blocked / errored / working / done, from the
+-- programs' status reports (willothy.ui.term_status)
+local function term_status_count(state)
+  return {
+    condition = function(self)
+      return (self.counts[state] or 0) > 0
+    end,
+    provider = function(self)
+      return string.format(
+        " %s %d",
+        self.display[state].icon,
+        self.counts[state]
+      )
+    end,
+    hl = function(self)
+      return self.display[state].hl
+    end,
+  }
+end
+
+local TermStatus = {
+  condition = function()
+    return package.loaded["willothy.ui.term_status"] ~= nil
+  end,
+  init = function(self)
+    local ts = require("willothy.ui.term_status")
+    self.counts = ts.counts()
+    self.display = ts.display
+  end,
+  term_status_count("blocked"),
+  term_status_count("error"),
+  term_status_count("working"),
+  term_status_count("done"),
+}
+
 -- Sidekick AI status: a pending Copilot next-edit suggestion and any attached
 -- CLI tool. status.cli() is internally cached (5s refresh) and the nes query
 -- reads stored per-buffer edits, so both are cheap to evaluate per redraw.
@@ -521,6 +556,7 @@ local StatusLine = {
     Space,
     Git,
     Overseer,
+    TermStatus,
     Sidekick,
   },
   Align,
@@ -581,4 +617,3 @@ event.on("ColorScheme", function()
   require("heirline.highlights").reset_highlights()
   require("heirline.highlights").clear_colors()
 end)
-
