@@ -17,7 +17,6 @@ local configured = {
   "basedpyright",
   "bashls",
   "biome",
-  "bufls",
   "clangd",
   "cmake",
   "dockerls",
