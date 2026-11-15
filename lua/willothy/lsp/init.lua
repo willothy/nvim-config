@@ -11,6 +11,7 @@ local disabled = {
 }
 
 local configured = {
+  "slangd",
   "wkl_ls",
   "sqlx_lsp",
   "basedpyright",
