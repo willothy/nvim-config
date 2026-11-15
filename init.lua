@@ -3,6 +3,9 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = "," -- TODO: I don't use this much. I should.
 
+-- Set by the nix config; sqlite.lua finds the library on its own without it.
+vim.g.sqlite_clib_path = vim.env.NVIM_SQLITE_CLIB_PATH
+
 local lazy_path = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 
 vim.opt.rtp:prepend(lazy_path)
