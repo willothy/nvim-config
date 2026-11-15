@@ -26,10 +26,6 @@ local opts = {
   },
   task_list = {
     direction = "right",
-    win_opts = {
-      winblend = 0,
-      winhl = "FloatBorder:NormalFloat,WinBar:EdgyWinBar",
-    },
   },
 }
 
