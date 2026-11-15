@@ -24,8 +24,6 @@ return {
         library = {
           "luvit-meta/library",
           vim.env.VIMRUNTIME,
-          "~/projects/lua/llm-nvim/",
-          -- unpack(vim.api.nvim_get_runtime_file("lua/llm/*", true)),
         },
       })
     end,
