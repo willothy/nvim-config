@@ -1,5 +1,5 @@
 -- lua/overseer/strategy/toggleterm.lua; v2 has no default-strategy option,
--- so a template hook sets it on every task that doesn't pick its own
+-- so it's set on every task that doesn't pick its own (see below)
 local strategy = {
   "toggleterm",
   use_shell = false,
@@ -33,9 +33,16 @@ local overseer = require("overseer")
 
 overseer.setup(opts)
 
-overseer.add_template_hook({}, function(task_defn)
-  task_defn.strategy = task_defn.strategy or strategy
-end)
+-- Every task (templates, :OverseerShell, overseer.new_task) is built by
+-- overseer.task's Task.new, which callers look up at call time
+local Task = require("overseer.task")
+local task_new = Task.new
+function Task.new(task_opts)
+  if task_opts and task_opts.strategy == nil then
+    task_opts.strategy = vim.deepcopy(strategy)
+  end
+  return task_new(task_opts)
+end
 
 vim.api.nvim_create_user_command("OverseerFloatLast", function()
   local tasks = overseer.list_tasks({
