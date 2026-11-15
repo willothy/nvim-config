@@ -65,6 +65,45 @@ local close = function()
   menu:close()
 end
 
+-- Program Status Protocol state of the terminal (willothy.ui.term_status),
+-- shown before the terminal's name
+local term_status = {
+  get_symbols = function(buf)
+    local ts = require("willothy.ui.term_status")
+    local record = ts.get(buf)
+    if not record then
+      return {}
+    end
+    local display = ts.display[record.state]
+    return {
+      require("dropbar.bar").dropbar_symbol_t:new({
+        icon = display.icon .. " ",
+        icon_hl = display.hl,
+        name = ts.label(buf, record),
+        name_hl = display.hl,
+      }),
+    }
+  end,
+}
+
+-- dropbar's default sources, plus term_status for terminals
+local function bar_sources(buf, _)
+  local sources = require("dropbar.sources")
+  if vim.bo[buf].ft == "markdown" then
+    return { sources.path, sources.markdown }
+  end
+  if vim.bo[buf].buftype == "terminal" then
+    return { term_status, sources.terminal }
+  end
+  return {
+    sources.path,
+    require("dropbar.utils").source.fallback({
+      sources.lsp,
+      sources.treesitter,
+    }),
+  }
+end
+
 -- vim.api.nvim_set_hl(0, "DropBarHover", {
 --   link = "Visual",
 --   -- italic = true,
@@ -195,6 +234,7 @@ dropbar.setup({
   },
   bar = {
     enable = enable,
+    sources = bar_sources,
     attach_events = {
       -- "OptionSet",
       "BufWinEnter",
