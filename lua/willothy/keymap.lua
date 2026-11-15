@@ -325,30 +325,29 @@ wk.add({
     {
       "<leader>w=",
       function()
-        require("focus").focus_equalize()
+        vim.cmd.wincmd("=")
       end,
       desc = "resize: equalize",
     },
     {
       "<leader>w|",
       function()
-        require("focus").focus_maximize()
+        vim.cmd.wincmd("|")
+        vim.cmd.wincmd("_")
       end,
       desc = "resize: maximize",
     },
     {
       "<leader>w\\",
       function()
-        require("focus").focus_max_or_equal()
+        local before = vim.api.nvim_win_get_width(0)
+        vim.cmd.wincmd("|")
+        vim.cmd.wincmd("_")
+        if vim.api.nvim_win_get_width(0) == before then
+          vim.cmd.wincmd("=")
+        end
       end,
       desc = "resize: max or equal",
-    },
-    {
-      "<leader>w+",
-      function()
-        require("focus").focus_autoresize()
-      end,
-      desc = "resize: auto",
     },
     {
       "<leader>wh",
