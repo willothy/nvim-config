@@ -132,7 +132,7 @@ require("lazy").setup({
       },
     },
   },
-  "echasnovski/mini.colors",
+  "nvim-mini/mini.colors",
 }, {
   defaults = {
     lazy = true,

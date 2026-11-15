@@ -94,7 +94,7 @@ return {
   },
   -- LANGUAGE SERVERS & RELATED TOOLS --
   {
-    "williamboman/mason.nvim",
+    "mason-org/mason.nvim",
     cmd = "Mason",
     config = true,
   },

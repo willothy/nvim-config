@@ -125,7 +125,7 @@ return {
     enabled = false,
     dependencies = {
       {
-        "echasnovski/mini.animate",
+        "nvim-mini/mini.animate",
         optional = true,
       },
     },
@@ -140,7 +140,7 @@ return {
     event = "VeryLazy",
   },
   {
-    "echasnovski/mini.animate",
+    "nvim-mini/mini.animate",
     enabled = false,
     config = function()
       require("configs.windows.mini-animate")

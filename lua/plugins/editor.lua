@@ -267,7 +267,7 @@ return {
     cmd = "Oil",
   },
   {
-    "echasnovski/mini.visits",
+    "nvim-mini/mini.visits",
     config = true,
     event = "VeryLazy",
   },
@@ -412,7 +412,7 @@ return {
   },
   -- MISC --
   {
-    "echasnovski/mini.trailspace",
+    "nvim-mini/mini.trailspace",
     config = function()
       require("mini.trailspace").setup()
     end,

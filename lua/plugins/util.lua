@@ -10,7 +10,7 @@ return {
   },
   {
     -- TODO: Look for Lua-based and automatic alternative
-    "lambdalisue/suda.vim",
+    "lambdalisue/vim-suda",
     cmd = { "SudaRead", "SudaWrite" },
   },
   {
