@@ -113,7 +113,7 @@ local opts = {
     if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
       return
     end
-    return { timeout_ms = 500, lsp_fallback = true }
+    return { timeout_ms = 500, lsp_format = "fallback" }
   end,
 }
 
@@ -166,7 +166,7 @@ require("willothy.lib.fn").create_command("Format", {
   bang = true,
   command = function()
     require("conform").format({
-      lsp_fallback = true,
+      lsp_format = "fallback",
     })
   end,
   subcommands = {
