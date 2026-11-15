@@ -1,12 +1,15 @@
+-- lua/overseer/strategy/toggleterm.lua; v2 has no default-strategy option,
+-- so a template hook sets it on every task that doesn't pick its own
+local strategy = {
+  "toggleterm",
+  use_shell = false,
+  direction = "horizontal",
+  open_on_start = false,
+  close_on_exit = false,
+  quit_on_exit = "success",
+}
+
 local opts = {
-  strategy = {
-    "toggleterm",
-    use_shell = false,
-    direction = "horizontal",
-    open_on_start = false,
-    close_on_exit = false,
-    quit_on_exit = "success",
-  },
   form = {
     border = "solid",
     win_opts = {
@@ -14,21 +17,7 @@ local opts = {
       winhl = "FloatBorder:NormalFloat",
     },
   },
-  confirm = {
-    border = "solid",
-    win_opts = {
-      winblend = 0,
-      winhl = "FloatBorder:NormalFloat",
-    },
-  },
   task_win = {
-    border = "solid",
-    win_opts = {
-      winblend = 0,
-      winhl = "FloatBorder:NormalFloat",
-    },
-  },
-  help_win = {
     border = "solid",
     win_opts = {
       winblend = 0,
@@ -48,8 +37,14 @@ local overseer = require("overseer")
 
 overseer.setup(opts)
 
+overseer.add_template_hook({}, function(task_defn)
+  task_defn.strategy = task_defn.strategy or strategy
+end)
+
 vim.api.nvim_create_user_command("OverseerFloatLast", function()
-  local tasks = overseer.list_tasks({ recent_first = true })
+  local tasks = overseer.list_tasks({
+    sort = require("overseer.task_list").sort_newest_first,
+  })
   if vim.tbl_isempty(tasks) then
     vim.notify("No tasks found", vim.log.levels.WARN)
   else
