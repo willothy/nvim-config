@@ -1,5 +1,3 @@
-vim.g.nvim_ghost_autostart = 0
-
 return {
   {
     "jbyuki/venn.nvim",
