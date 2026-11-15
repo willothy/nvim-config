@@ -109,7 +109,6 @@ return {
     lazy = false,
     build = ":TSUpdate",
     dependencies = {
-      "neovim-treesitter/treesitter-parser-registry",
       "chrisgrieser/nvim-various-textobjs",
     },
     config = function()
@@ -118,7 +117,6 @@ return {
   },
   {
     "nvim-treesitter/nvim-treesitter-textobjects",
-    -- still under the archived org; main branch tracks the rewrite
     branch = "main",
     event = "VeryLazy",
     config = function()
