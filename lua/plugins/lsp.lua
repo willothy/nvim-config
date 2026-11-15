@@ -164,7 +164,6 @@ return {
   {
     "Saghen/blink.cmp",
     dependencies = {
-      "Saghen/blink.compat",
       "Saghen/blink.lib",
       -- "giuxtaposition/blink-cmp-copilot",
       "fang2hou/blink-copilot",

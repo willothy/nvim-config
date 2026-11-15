@@ -217,7 +217,6 @@ require("blink.cmp").setup({
         "copilot",
         "path",
         "lsp",
-        "crates",
       },
       lua = {
         "buffer",
@@ -254,12 +253,6 @@ require("blink.cmp").setup({
         module = "lazydev.integrations.blink",
         score_offset = 2,
         fallbacks = { "lsp" },
-      },
-      crates = {
-        name = "Crates",
-        module = "blink.compat.source",
-        score_offset = 2,
-        -- async = true,
       },
       -- avante = {
       --   module = "blink-cmp-avante",
