@@ -348,33 +348,11 @@ local function hide()
 end
 
 function M.show()
-  -- Snacks.dashboard()
   show()
 end
 
 function M.hide()
-  -- Snacks.dashboard.Dashboard:action("close")
   hide()
 end
 
 return M
-
--- local function show()
---   -- require("snacks").dashboard.open()
---
---   -- vim.api.nvim_create_autocmd("User", {
---   --   pattern = { "LazyLoad", "LazyLoaded", "LazyDone" },
---   --   callback = function()
---   --     Snacks.dashboard.update()
---   --   end,
---   -- })
--- end
---
--- local function hide()
---   -- Snacks.dashboard.open()
--- end
---
--- return {
---   show = show,
---   hide = hide,
--- }
