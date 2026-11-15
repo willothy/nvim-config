@@ -232,14 +232,6 @@ local autocmds = {
   --   end,
   -- },
   {
-    { "BufRead", "BufNewFile" },
-    pattern = { "*.rasi" },
-    callback = function(ev)
-      local buf = ev.buf
-      vim.bo[buf].filetype = "rasi"
-    end,
-  },
-  {
     "FileChangedShell",
     callback = function(ev)
       ---@diagnostic disable-next-line: undefined-field
