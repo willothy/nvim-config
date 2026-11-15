@@ -167,14 +167,14 @@ local opts = {
       end,
     }),
     bottom:extend({
-      ft = "spectre_panel",
-      title = "Spectre",
+      ft = "grug-far",
+      title = "Search & Replace",
       wo = {
         number = false,
         relativenumber = false,
       },
       open = function()
-        require("spectre").open()
+        vim.cmd.GrugFar()
       end,
     }),
     trouble,

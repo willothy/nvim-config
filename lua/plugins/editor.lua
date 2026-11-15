@@ -1,10 +1,5 @@
 return {
   {
-    "nvim-pack/nvim-spectre",
-    config = true,
-    cmd = "Spectre",
-  },
-  {
     "nvimtools/hydra.nvim",
     dependencies = {
       "jbyuki/venn.nvim",
