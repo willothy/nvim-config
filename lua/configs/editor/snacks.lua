@@ -111,7 +111,14 @@ Snacks.setup({
       },
     },
     ui_select = false,
-    actions = require("trouble.sources.snacks").actions,
+    actions = {
+      -- required here, not at setup, so trouble isn't loaded at startup
+      trouble_open = function(picker)
+        return require("trouble.sources.snacks").actions.trouble_open.action(
+          picker
+        )
+      end,
+    },
     layouts = {
       default = {
         layout = {
