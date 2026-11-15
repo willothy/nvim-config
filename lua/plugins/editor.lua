@@ -104,10 +104,7 @@ return {
   },
   -- TREESITTER --
   {
-    "neovim-treesitter/nvim-treesitter",
-    -- Community fork: the original nvim-treesitter repo was archived 2026-04-03
-    -- and its default branch is the incompatible `main` rewrite. The fork does
-    -- not support lazy-loading, so it must load at startup.
+    "nvim-treesitter/nvim-treesitter",
     branch = "main",
     lazy = false,
     build = ":TSUpdate",
