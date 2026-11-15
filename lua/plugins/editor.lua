@@ -287,32 +287,6 @@ return {
     end,
     event = "UiEnter",
   },
-  -- {
-  --   -- "ahmedkhalf/project.nvim",
-  --   "DrKJeff16/project.nvim",
-  --   name = "project_nvim",
-  --   event = "VeryLazy",
-  --   opts = {
-  --     detection_methods = {
-  --       "lsp",
-  --       "pattern",
-  --     },
-  --     patterns = {
-  --       ".git",
-  --       "package.json",
-  --       "Cargo.toml",
-  --       "Makefile",
-  --     },
-  --     exclude_dirs = {
-  --       "~/.local/",
-  --       "~/.cargo/",
-  --     },
-  --     ignore_lsp = { "savior", "copilot" },
-  --     silent_chdir = true,
-  --     show_hidden = true,
-  --     scope_chdir = "tab",
-  --   },
-  -- },
   {
     "willothy/savior.nvim",
     config = true,
