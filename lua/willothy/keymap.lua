@@ -72,7 +72,7 @@ wk.add({
       function()
         require("cokeline.mappings").pick("focus")
       end,
-      desc = "dropbar select",
+      desc = "pick buffer",
     },
     {
       "<leader>bx",
@@ -483,7 +483,7 @@ wk.add({
       function()
         vim.lsp.buf.type_definition()
       end,
-      desc = "declaration",
+      desc = "type definition",
       {
         "gt",
         function()
